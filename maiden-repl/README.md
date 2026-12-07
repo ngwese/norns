@@ -13,16 +13,18 @@ usage
 `maiden-repl <matron_socket> <crone_socket>`
 
 the default values for `matron_socket` and `crone_socket` are
-`ws://localhost:5555/` and `ws://localhost:5556/` respectively which are
-appropriate if `maiden-repl` is being run directly on `norns` (via ssh or serial
-connection).
+`ws://127.0.0.1:5555/` and `ws://127.0.0.1:5556/` respectively. those
+loopback addresses are appropriate when `maiden-repl` is run on the
+device (via ssh or a serial connection). the norns services bind the
+REPL websockets to `127.0.0.1` only, so they are not reachable from
+another host.
 
-if running `maiden-repl` from another host insert the appropriate host name (or
-IP address) for
-your device such as:
+to use the REPL from another machine, ssh to the device and run
+`maiden-repl` with no arguments:
 
 ```
-maiden-repl ws://norns.local:5555 ws://norns.local:5556
+ssh we@norns.local
+maiden-repl
 ```
 
 building
@@ -63,4 +65,3 @@ make
 
 the resulting `maiden-repl` command in the build directory can be copied out and
 placed in a directory which is on one's `PATH`.
-
