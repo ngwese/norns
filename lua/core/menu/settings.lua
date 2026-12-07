@@ -2,8 +2,8 @@ local textentry= require 'textentry'
 
 local m = {
   pos = 1,
-  list = {"RESET", "PASSWORD >", "DISPLAY >", "BATTERY WARNING"},
-  pages = {"RESET", "PASSWORD", "DISPLAY"}
+  list = {"RESET", "PASSWORD >", "DISPLAY >", "BATTERY WARNING", "CERTIFICATE >"},
+  pages = {"RESET", "PASSWORD", "DISPLAY", "", "CERTIFICATE"}
 }
 
 m.key = function(n,z)
@@ -16,6 +16,8 @@ m.key = function(n,z)
       textentry.enter(m.passdone, "", "new password:", m.passcheck)
     elseif m.pages[m.pos]=="DISPLAY" then
       _menu.set_page("DISPLAY")
+    elseif m.pages[m.pos]=="CERTIFICATE" then
+      _menu.set_page("CERTIFICATE")
     end
   end
 end
