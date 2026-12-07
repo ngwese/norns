@@ -36,8 +36,9 @@ crone/build-release/
 # Jekyll
 _site
 
-# maiden-repl bin
+# local waf built binaries
 maiden-repl/maiden-repl
+ws-wrapper/ws-wrapper
 
 # macos finder droppings
 .DS_Store
